@@ -269,6 +269,77 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
   body.collapsed .bar{grid-template-columns:1fr}
   body.collapsed .bar>.logo{margin:0 auto 12px}
 }
+
+#t-prt{--ic:"\1F5A8\FE0F"}
+.sheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:8px;padding:20px;overflow-x:auto}
+.sheet .note{color:#333}
+.ps-head{display:flex;align-items:center;gap:12px;border-bottom:3px solid #000;padding-bottom:10px;margin-bottom:14px}
+.ps-head .logo{width:46px;height:46px;box-shadow:none}
+.ps-head b{font:700 26px var(--display)}
+.ps-meta{margin-left:auto;font-size:14px}
+.sheet h3{font:700 19px var(--display);margin:18px 0 6px}
+.gb{border:2px solid #000;border-radius:8px;padding:10px;margin-bottom:12px;break-inside:avoid}
+.gt{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:8px;font-size:14px}
+.tl{margin:6px 0}.tn{display:block;font-size:14px;margin-bottom:3px}
+.nb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;width:28px;height:28px;line-height:1;border:1.5px solid #000;border-radius:50%;margin:2px;font-size:13px}
+.sig{margin-top:14px;font-size:13px}
+table.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt th,.pt td{border:1.5px solid #000;padding:6px;height:30px;text-align:center}
+.pt td.nm{text-align:left}.pt tr.tall td{height:42px}
+.br{display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:36px;align-items:stretch;margin-top:10px}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:30px}
+.bm{position:relative;border:2px solid #000;border-radius:8px}
+.bt{background:#000;color:#fff;font:700 14px var(--body);padding:4px 8px;border-radius:5px 5px 0 0}
+.bl{display:flex;justify-content:space-between;gap:8px;padding:10px 8px;border-bottom:1px solid #000;min-height:46px;font-weight:600}
+.bl:last-child{border-bottom:0}
+.bl i{font-style:normal;font-weight:400;font-size:12px;white-space:nowrap;align-self:flex-end}
+.col:not(:last-child) .bm::after{content:"";position:absolute;right:-36px;top:50%;width:36px;border-top:2px solid #000}
+.col+.col .bm::before{content:"";position:absolute;left:-36px;top:50%;width:36px;border-top:2px solid #000}
+@media print{
+  body{display:block!important;background:#fff!important}
+  header,#topbar,#scrim,.noprint{display:none!important}
+  main{max-width:none!important;padding:0!important}
+  section:not(#prt){display:none!important}
+  #prt[hidden]{display:none!important}
+  .sheet{border:0;padding:0}
+  .logo,.bt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{margin:12mm}
+
+/* responsive layout */
+body{grid-template-columns:clamp(210px,16vw,272px) minmax(0,1fr)}
+main{max-width:1680px;margin:0 auto;min-width:0;padding:clamp(14px,2vw,32px)}
+img,table{max-width:100%}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+#courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;align-items:start}
+#courts .court-card{margin:0}
+.num{font-size:clamp(72px,9vw,160px)}
+.side{min-height:clamp(220px,26vw,360px)}
+.clk{font-size:clamp(40px,5.2vw,88px)}
+.club{font-size:clamp(28px,3vw,44px)}
+.logo.xl{width:clamp(64px,6vw,100px);height:clamp(64px,6vw,100px)}
+.hero{padding:clamp(16px,2vw,30px)}
+@media (min-width:1500px){
+  .call{font-size:40px}
+  .card,.dcard{padding:18px}
+}
+@media (min-width:821px) and (max-width:1100px){
+  body{grid-template-columns:200px minmax(0,1fr)}
+  nav button{font-size:15px;padding:10px}
+}
+@media (max-width:820px){
+  main{padding:14px}
+  .opts{gap:10px 14px}
+  .row>input[type=text]{flex:1 1 160px}
+}
+@media (max-width:560px){
+  .acts .btn{flex:1 1 100%}
+  .mrow .t{flex-basis:100%}
+  .kpi b{font-size:26px}
+  .stepper{flex-wrap:wrap}
+}
+@media (pointer:coarse){.btn,select,input[type=text],input[type=number],input[type=date],input[type=time]{min-height:44px}}
 </style>
 </head>
 <body>
@@ -284,6 +355,7 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
     <button role="tab" id="t-hist" aria-selected="false" data-tab="hist">History &amp; stats</button>
     <button role="tab" id="t-book" aria-selected="false" data-tab="book">Court booking</button>
     <button role="tab" id="t-warm" aria-selected="false" data-tab="warm">Warm-up timer</button>
+    <button role="tab" id="t-prt" aria-selected="false" data-tab="prt">Print sheets</button>
     <button role="tab" id="t-rules" aria-selected="false" data-tab="rules">Rules</button>
     <button role="tab" id="t-learn" aria-selected="false" data-tab="learn">Learn</button>
     <button role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
@@ -441,6 +513,21 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
 </section>
 <!-- WARMUP -->
 <section id="warm" role="tabpanel" aria-labelledby="t-warm" hidden><div id="warmbox"></div></section>
+<!-- PRINT -->
+<section id="prt" role="tabpanel" aria-labelledby="t-prt" hidden>
+  <div class="noprint">
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn primary" data-ps="score">Match scoresheet</button>
+      <button class="btn" data-ps="open">Open play sheet</button>
+      <button class="btn" data-ps="br">Bracket</button>
+      <button class="btn" data-ps="rr">Round robin</button>
+    </div>
+    <div class="row" style="margin-bottom:10px"><button class="btn primary" id="pdfbtn" hidden>Download PDF</button><span class="hint" id="pmsg" aria-live="polite" style="margin:0"></span></div>
+    <div class="opts"><label>Scoresheet plays to <select id="pst"><option>11</option><option>15</option><option>21</option></select></label></div>
+    <p class="hint" style="margin-top:0">Tap <strong>Download PDF</strong> to save the sheet, then print it from your device. You can also use <strong>Export &rarr; PDF</strong> at the top right of the page. Names and teams are filled in from the app when they are available. Use landscape for the bracket.</p>
+  </div>
+  <div id="psheet" class="sheet"></div>
+</section>
 <!-- LEARN -->
 <section id="learn" role="tabpanel" aria-labelledby="t-learn" hidden>
   <details open><summary>Essential shots</summary><div><dl>
@@ -495,6 +582,8 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
 </section>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -508,7 +597,7 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
   var tabs=document.querySelectorAll("nav button");
   tabs.forEach(function(b){b.addEventListener("click",function(){
     tabs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.tab).hidden=!on});
-    window.scrollTo(0,0);document.body.classList.remove("nav-open");if(b.dataset.tab==="dash")drawDash();
+    window.scrollTo(0,0);document.body.classList.remove("nav-open");if(b.dataset.tab==="dash")drawDash();if(b.dataset.tab==="prt")drawPrint();
   })});
 
   /* ---------- scoreboard ---------- */
@@ -820,6 +909,85 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--court) 30%,#050
   function go(id){$("t-"+id).click()}
   $("menu").addEventListener("click",function(){var o=document.body.classList.toggle("nav-open");this.setAttribute("aria-expanded",o)});
   $("scrim").addEventListener("click",function(){document.body.classList.remove("nav-open")});
+
+  /* ---------- print sheets ---------- */
+  var PS="score";
+  function nbs(n,extra){var h="",i;for(i=0;i<=n;i++)h+='<span class="nb">'+i+'</span>';for(i=0;i<extra;i++)h+='<span class="nb"></span>';return h}
+  function shScore(){
+    var T=+$("pst").value||11,h='<p class="note" style="margin-top:0">Circle each point as it is scored. Only the serving team scores. Games are won by 2.</p>';
+    for(var g=1;g<=3;g++){
+      h+='<div class="gb"><div class="gt"><b>Game '+g+'</b><span>First serve: &#9744; Team A &nbsp; &#9744; Team B</span><span>Final: _____ &ndash; _____</span><span>Winner: ________________</span></div>'+
+      '<div class="tl"><span class="tn">Team A: ______________________________</span><div>'+nbs(T,4)+'</div></div>'+
+      '<div class="tl"><span class="tn">Team B: ______________________________</span><div>'+nbs(T,4)+'</div></div></div>';
+    }
+    return h+'<div class="sig">Court: ______ &nbsp; Referee: ____________________ &nbsp; Team A captain: ____________________ &nbsp; Team B captain: ____________________</div>';
+  }
+  function shOpen(){
+    var n=Math.max(S.reg.length,12),h='<table class="pt"><tr><th>#</th><th>Player</th>',i;
+    for(i=1;i<=8;i++)h+='<th>G'+i+'</th>';
+    h+='<th>W</th><th>L</th><th>Games</th></tr>';
+    for(i=0;i<n;i++)h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(S.reg[i]||"")+'</td>'+new Array(12).join("<td></td>")+'</tr>';
+    h+='</table><h3>Court log</h3><table class="pt"><tr><th>Court</th><th>Team A</th><th>Team B</th><th>Score</th><th>Winner</th></tr>';
+    for(i=0;i<10;i++)h+='<tr class="tall"><td></td><td></td><td></td><td></td><td></td></tr>';
+    return h+'</table>';
+  }
+  function tt(a){return a&&a.length?a.map(esc).join(" &amp; "):""}
+  function bm(title,a,b){return'<div class="bm"><div class="bt">'+title+'</div><div class="bl"><span>'+a+'</span><i>Score ____</i></div><div class="bl"><span>'+b+'</span><i>Score ____</i></div></div>'}
+  function shBracket(){
+    var t=S.tour,sm=t.semis,sd0=t.seeds||topSeeds(),has=sd0.length>=8;
+    function sd(i){return has?esc(sd0[i]):"Seed "+(i+1)}
+    var a1=sm?tt(sm[0].a):sd(0)+" &amp; "+sd(7),b1=sm?tt(sm[0].b):sd(3)+" &amp; "+sd(4),
+        a2=sm?tt(sm[1].a):sd(1)+" &amp; "+sd(6),b2=sm?tt(sm[1].b):sd(2)+" &amp; "+sd(5),
+        fa=t.final?tt(t.final.a):"Winners of Semi final 1",fb=t.final?tt(t.final.b):"Winners of Semi final 2";
+    return'<div class="br"><div class="col">'+bm("Semi final 1",a1,b1)+bm("Semi final 2",a2,b2)+'</div>'+
+      '<div class="col">'+bm("Final",fa,fb)+'</div>'+
+      '<div class="col"><div class="bm"><div class="bt">Champions</div><div class="bl"><span>'+(t.champs?tt(t.champs):"")+'</span></div><div class="bl"><span></span></div></div></div></div>'+
+      '<p class="note">Semi finals: seeds 1 &amp; 8 vs 4 &amp; 5, and seeds 2 &amp; 7 vs 3 &amp; 6.</p>';
+  }
+  function shRR(){
+    var ms=S.rr.matches,n=ms.length||12,i,h='<table class="pt"><tr><th>Round</th><th>Team A</th><th>Score</th><th>Score</th><th>Team B</th></tr>';
+    for(i=0;i<n;i++){var m=ms[i];h+='<tr class="tall"><td>'+(m?m.r:"")+'</td><td class="nm">'+(m?esc(m.a):"")+'</td><td>'+(m&&m.sa!==null?m.sa:"")+'</td><td>'+(m&&m.sb!==null?m.sb:"")+'</td><td class="nm">'+(m?esc(m.b):"")+'</td></tr>'}
+    h+='</table><h3>Standings</h3><table class="pt"><tr><th>Rank</th><th>Team</th><th>W</th><th>L</th><th>Pts +/&ndash;</th></tr>';
+    var k=Math.max(S.rr.teams.length,6);
+    for(i=0;i<k;i++)h+='<tr class="tall"><td>'+(i+1)+'</td><td class="nm">'+esc(S.rr.teams[i]||"")+'</td><td></td><td></td><td></td></tr>';
+    return h+'</table>';
+  }
+  function drawPrint(){
+    var T={score:"Match scoresheet",open:"Open play sheet",br:"Tournament bracket",rr:"Round robin sheet"},body={score:shScore,open:shOpen,br:shBracket,rr:shRR}[PS]();
+    $("psheet").innerHTML='<div class="ps-head"><div class="logo sm"></div><div><b>Pikol Boll</b><div>'+T[PS]+'</div></div><div class="ps-meta">Date: ____ / ____ / ________</div></div>'+body;
+    document.querySelectorAll("[data-ps]").forEach(function(x){x.classList.toggle("primary",x.dataset.ps===PS)});
+  }
+  $("prt").addEventListener("click",function(e){var b=e.target.closest("button[data-ps]");if(b){PS=b.dataset.ps;drawPrint()}});
+  $("pst").addEventListener("change",drawPrint);
+
+  var PSN={score:"match-scoresheet",open:"open-play-sheet",br:"bracket",rr:"round-robin-sheet"};
+  async function savePDF(){
+    var msg=$("pmsg"),btn=$("pdfbtn");
+    try{
+      if(!window.html2canvas||!window.jspdf){msg.textContent="The PDF tool could not load. Use Export \u2192 PDF at the top right instead.";return}
+      var dl=await window.claude.use("downloads");
+      if(!dl){msg.textContent="Saving files is not available here. Use Export \u2192 PDF at the top right instead.";return}
+      btn.disabled=true;msg.textContent="Preparing the PDF...";
+      var land=PS==="br",cv=await html2canvas($("psheet"),{scale:2,backgroundColor:"#ffffff",windowWidth:land?1280:760});
+      var pdf=new window.jspdf.jsPDF({orientation:land?"landscape":"portrait",unit:"mm",format:"a4"}),
+          pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=10,iw=pw-2*m,per=Math.floor((ph-2*m)*cv.width/iw),y=0,first=true;
+      while(y<cv.height){
+        var h=Math.min(per,cv.height-y),t=document.createElement("canvas");
+        t.width=cv.width;t.height=h;
+        var cx=t.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,t.width,h);cx.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first)pdf.addPage();
+        first=false;
+        pdf.addImage(t.toDataURL("image/jpeg",.95),"JPEG",m,m,iw,h*iw/cv.width);
+        y+=h;
+      }
+      await dl.save({filename:"pikol-boll-"+PSN[PS]+".pdf",data:pdf.output("blob")});
+      msg.textContent="Saved.";
+    }catch(e){
+      msg.textContent=e&&e.code==="declined"?"Download cancelled.":"Could not save the PDF here. Use Export \u2192 PDF at the top right instead.";
+    }finally{btn.disabled=false}
+  }
+  $("pdfbtn").addEventListener("click",savePDF);
+  if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(d)$("pdfbtn").hidden=false}).catch(function(){})}
 
   /* ---------- scoreboard log ---------- */
   function drawSG(){
